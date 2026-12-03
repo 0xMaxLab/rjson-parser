@@ -14,10 +14,33 @@
 npm install @rjson/parser
 ```
 
+* 👉 [conan (c++)](https://docs.conan.io/2/devops/git_requires.html): consumed straight from this Git repository (requires Conan ≥ 2.35)
+
+```python
+# conanfile.py of your project
+def requirements(self):
+    self.requires("rjson-parser/1.3.0", git="0xMaxLab/rjson-parser@v1.3.0-cpp")
+```
+```
+conan install . --build=missing
+```
+```cmake
+find_package(rjson_parser REQUIRED)
+target_link_libraries(your_target rjson::parser)
+```
+
+<details><summary>Older Conan, or without the <code>git</code> trait</summary>
+
+```
+git clone --branch v1.3.0-cpp https://github.com/0xMaxLab/rjson-parser.git
+conan create rjson-parser --build=missing
+```
+Then use `self.requires("rjson-parser/1.3.0")` or `rjson-parser/1.3.0` in `conanfile.txt`.
+</details>
+
 **TODOs:**
 * 👉 [maven (java)]()
 * 👉 [gradle (java)]()
-* 👉 [conan (c++)]()
 * 👉 [nuget (c#)]()
 * 👉 [pip (python)]() 
 
