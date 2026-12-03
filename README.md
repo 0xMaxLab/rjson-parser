@@ -7,14 +7,15 @@
 
 **RichJSON** is a powerful extension of the standard JSON format, meticulously designed to make your data highly modular, reusable, and significantly more compressed. By eliminating redundancy through intelligent referencing, it bridges the gap between human-readable configuration and machine-efficient data structures.
 
-## AI Disclaimer
-**RichJSON** was originally written without LLMs in GML (Game Maker Language) before it was then migrated to Java Script without using LLMs, however it was translated to Java, Python, C# and C++ by using LLMs, so keep that in mind when using these languages that there might occur bugs due to the used LLMs or limitation due to the language itself.
-
 ## 📦 Get Started ([You can find the Wiki here.](https://github.com/0xMaxLab/rjson-parser/wiki))
 
 * 👉 [npm (javascript/typescript)](https://www.npmjs.com/package/@rjson/parser)
 ```
 npm install @rjson/parser
+```
+* 👉 [pip (python)](https://pypi.org/project/rjson-parser/)
+```
+pip install rjson-parser
 ```
 * 👉 [maven/gradle (java)](https://central.sonatype.com/artifact/io.github.0xmaxlab/rjson-parser/overview)
 ```
@@ -29,17 +30,34 @@ dependencies {
     implementation 'io.github.0xmaxlab:rjson-parser:1.3.0'
 }
 ```
-* 👉 [pip (python)](https://pypi.org/project/rjson-parser/)
-```
-pip install rjson-parser
-```
 * 👉 [nuget (c#)](https://www.nuget.org/packages/rjson-parser/)
 ```
 dotnet add package rjson-parser
 ```
+* 👉 [conan (c++)](https://docs.conan.io/2/devops/git_requires.html): consumed straight from this Git repository (requires Conan ≥ 2.35)
+```python
+# conanfile.py of your project
+def requirements(self):
+    self.requires("rjson-parser/1.3.0", git="0xMaxLab/rjson-parser@v1.3.0-cpp")
+```
+```
+conan install . --build=missing
+```
+```cmake
+find_package(rjson_parser REQUIRED)
+target_link_libraries(your_target rjson::parser)
+```
+
+<details><summary>Older Conan, or without the <code>git</code> trait</summary>
+```
+git clone --branch v1.3.0-cpp https://github.com/0xMaxLab/rjson-parser.git
+conan create rjson-parser --build=missing
+```
+Then use `self.requires("rjson-parser/1.3.0")` or `rjson-parser/1.3.0` in `conanfile.txt`.
+</details>
+
 **TODOs:**
-* Update Wiki due to new languages (java, c#, python)
-* 👉 [conan (c++)]()
+* Update Wiki due to new languages (python, java, c#, c++)
 
 ---
 
